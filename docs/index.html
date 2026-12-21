@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CLI Environment Doctor — Codex CLI / Claude Code / Gemini CLI 一键环境体检与 403 代理排错</title>
+  <meta name="description" content="零依赖跨平台 AI 编程 CLI 环境体检工具，一键诊断 OpenAI Codex CLI、Anthropic Claude Code（403 / Waiting for authentication）与 Google Gemini CLI（AggregateError ETIMEDOUT / GOOGLE_CLOUD_PROJECT）的代理、IPv6、端口与环境变量冲突问题。" />
+  <meta name="keywords" content="Claude Code 403,Claude Code 国内配置,Codex CLI localhost:1455,Gemini CLI ETIMEDOUT,GOOGLE_CLOUD_PROJECT,AI CLI 代理排查,Windows PowerShell 体检脚本" />
+  <link rel="canonical" href="https://betterzhu6-glitch.github.io/ai-cli-env-doctor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI CLI Environment Doctor — Codex / Claude Code / Gemini CLI 三合一环境体检工具" />
+  <meta property="og:description" content="零依赖 Windows PowerShell & macOS/Linux/WSL2 脚本，一键排查 403 拦截、代理未继承、Key 冲突、IPv6 泄漏与时钟偏移。" />
+  <meta property="og:url" content="https://betterzhu6-glitch.github.io/ai-cli-env-doctor/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI CLI Environment Doctor",
+    "operatingSystem": "Windows, macOS, Linux, WSL2",
+    "applicationCategory": "DeveloperApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://github.com/betterzhu6-glitch/ai-cli-env-doctor",
+    "description": "Zero-dependency pre-flight environment diagnostic tool for OpenAI Codex CLI, Anthropic Claude Code, and Google Gemini CLI."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Claude Code 登录报 Failed to fetch user roles: Request failed with status code 403 怎么解决？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "最常见原因是只开了系统代理而终端未继承 HTTPS_PROXY，或出口 IP 属于受限地区/高危共享机房。建议开启代理 TUN 模式或在终端显式导出 HTTPS_PROXY 与 NO_PROXY 后运行 doctor.ps1 / doctor.sh 核验出口与 api.anthropic.com 连通性。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Gemini CLI 浏览器登录成功但终端报 AggregateError [ETIMEDOUT] 怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Node.js 终端默认不走系统代理，需开启代理 TUN 模式或设置 HTTP_PROXY/HTTPS_PROXY 环境变量，并确保 Node.js 版本为 v20+。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Codex CLI 已开通 ChatGPT Plus 却报 insufficient_quota 怎么排查？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "通常是环境变量中残留 OPENAI_API_KEY 或 ~/.codex/config.toml 配置覆盖了 OAuth 订阅态，清理 OPENAI_API_KEY 后重试即可。"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero { background: linear-gradient(135deg, #161b22 0%, #101d2c 100%); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 24px; }
+    h1 { margin: 0 0 10px; font-size: 1.85rem; }
+    h2 { margin-top: 32px; font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { margin-top: 20px; font-size: 1.05rem; color: var(--accent); }
+    .muted { color: var(--muted); }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border); color: var(--text); background: #21262d; }
+    .btn.primary { background: #238636; border-color: #2ea043; color: #fff; }
+    pre { background: #0b0f14; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 0.9rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #79c0ff; }
+    pre code { color: #e6edf3; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+    a { color: var(--accent); }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>AI CLI Environment Doctor</h1>
+      <p class="muted">零依赖跨平台环境体检脚本，一次性排查 <strong>OpenAI Codex CLI</strong>、<strong>Anthropic Claude Code</strong> 与 <strong>Google Gemini CLI</strong> 的 <code>403</code> 拦截、终端代理未继承、<code>ETIMEDOUT</code>、<code>localhost:1455</code> 回调失败、API Key 冲突、IPv6 泄漏与时钟偏移。</p>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/betterzhu6-glitch/ai-cli-env-doctor/releases/latest">下载独立体检脚本（v1.0.0）</a>
+        <a class="btn" href="https://github.com/betterzhu6-glitch/ai-cli-env-doctor">GitHub 仓库源码</a>
+        <a class="btn" href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/">Codex 登录深度排错指南</a>
+      </div>
+    </section>
+
+    <h2>快速运行</h2>
+    <h3>Windows PowerShell 5.1 / 7+</h3>
+    <pre><code>powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1
+# 指定检测 Claude Code 并开启录屏脱敏：
+powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1 -Target Claude -Redact</code></pre>
+    <h3>macOS / Linux / WSL2</h3>
+    <pre><code>chmod +x scripts/doctor.sh
+./scripts/doctor.sh --target all --redact</code></pre>
+
+    <h2>覆盖三大 AI CLI 核心报错场景</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Claude Code</h3>
+        <p class="muted">定位 <code>Failed to fetch user roles (403)</code>、<code>Waiting for authentication</code>、<code>ANTHROPIC_API_KEY</code> 与 Pro/Max 订阅冲突、<code>claude.ai</code> 边缘路由异常。</p>
+      </div>
+      <div class="card">
+        <h3>Codex CLI</h3>
+        <p class="muted">定位 <code>localhost:1455</code> 端口占用与回调拒绝、<code>token endpoint 403</code>、<code>OPENAI_API_KEY</code> 与 <code>auth.json</code> 冲突导致 <code>insufficient_quota</code>、IPv6 双栈泄漏。</p>
+      </div>
+      <div class="card">
+        <h3>Gemini CLI</h3>
+        <p class="muted">定位 <code>AggregateError [ETIMEDOUT]</code>、Node.js 版本低于 v20、<code>GOOGLE_CLOUD_PROJECT</code> 缺失及 <code>generativelanguage.googleapis.com</code> 代理未生效。</p>
+      </div>
+    </div>
+
+    <h2>配套开源文档</h2>
+    <ul>
+      <li><a href="https://github.com/betterzhu6-glitch/codex-login-troubleshooter">codex-login-troubleshooter（Codex CLI 登录与手机验证深度排查）</a></li>
+      <li><a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh">codex-cli-setup-and-billing-guide-zh（Codex 订阅与 API 计费排查）</a></li>
+      <li><a href="https://github.com/betterzhu6-glitch/gemini-pro-jp-student-guide">gemini-pro-jp-student-guide（Gemini Pro 学生认证指南）</a></li>
+      <li><a href="https://gptwelfare.com/">AI 福利站（gptwelfare.com）</a></li>
+    </ul>
+
+    <footer>
+      MIT License · Maintained by <a href="https://github.com/betterzhu6-glitch">betterzhu6-glitch</a> · Last updated: 2026-12-21
+    </footer>
+  </main>
+</body>
+</html>
