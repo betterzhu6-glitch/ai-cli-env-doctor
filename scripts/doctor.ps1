@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# AI CLI Environment Doctor (v1.0.0)
+# AI CLI Environment Doctor (v1.1.0)
 # 适用平台 : Windows PowerShell 5.1 / PowerShell 7+
 # 支持工具 : OpenAI Codex CLI | Anthropic Claude Code | Google Gemini CLI
 # 使用方式 : .\scripts\doctor.ps1 [-Target All|Codex|Claude|Gemini] [-Redact] [-NoPause]
@@ -49,8 +49,15 @@ $script:WarnCount = 0
 $script:FailCount = 0
 $script:NoColor = -not [string]::IsNullOrEmpty($env:NO_COLOR)
 $script:FixHints = New-Object System.Collections.Generic.List[string]
+$script:UtmBase = 'utm_source=github&utm_medium=script_menu&utm_campaign=ai-cli-env-doctor'
 $script:RepoUrl = 'https://github.com/betterzhu6-glitch/ai-cli-env-doctor'
 $script:CodexGuideUrl = 'https://github.com/betterzhu6-glitch/codex-login-troubleshooter'
+$script:CodexSmsUrl = "https://goodshopit.online/products/codex-phone-once-channel-2?$($script:UtmBase)&utm_content=menu-codex-sms"
+$script:GptPlusUrl = "https://goodshopit.online/products/goodshop-gpt-plus-direct?$($script:UtmBase)&utm_content=menu-gpt-plus"
+$script:ClaudeCatUrl = "https://goodshopit.online/categories/claude-recharge?$($script:UtmBase)&utm_content=menu-claude-cat"
+$script:GeminiJpUrl = "https://goodshopit.online/products/google-ai-jp?$($script:UtmBase)&utm_content=menu-gemini-jp"
+$script:GoogleSmsUrl = "https://goodshopit.online/products/goodshop-google-sms-once?$($script:UtmBase)&utm_content=menu-google-sms"
+$script:WelfareHomeUrl = "https://gptwelfare.com/?$($script:UtmBase)&utm_content=menu-welfare-home"
 
 $script:CheckCodex  = ($Target -eq 'All' -or $Target -eq 'Codex')
 $script:CheckClaude = ($Target -eq 'All' -or $Target -eq 'Claude')
@@ -80,7 +87,7 @@ function Write-Banner {
     $redactLabel = if ($Redact) { '已开启（脱敏）' } else { '标准模式' }
 
     Write-ColorLine '======================================================================' -Color Cyan
-    Write-ColorLine '     AI CLI Environment Doctor (v1.0.0 · Codex / Claude / Gemini)' -Color Cyan
+    Write-ColorLine '     AI CLI Environment Doctor (v1.1.0 · Codex / Claude / Gemini)' -Color Cyan
     Write-ColorLine '======================================================================' -Color Cyan
     Write-ColorLine ("系统: {0} | PowerShell: {1}" -f $osVer, $psVer) -Color DarkGray
     Write-ColorLine ("检测范围: {0} | UTC: {1} | 模式: {2}" -f $Target, $utcNow, $redactLabel) -Color DarkGray
@@ -157,7 +164,7 @@ function Invoke-HttpProbe {
         $req.Timeout = $TimeoutSec * 1000
         $req.ReadWriteTimeout = $TimeoutSec * 1000
         $req.AllowAutoRedirect = $false
-        $req.UserAgent = 'ai-cli-env-doctor/1.0.0'
+        $req.UserAgent = 'ai-cli-env-doctor/1.1.0'
         if (-not [string]::IsNullOrWhiteSpace($ProxyUri)) {
             $parsed = [Uri]$ProxyUri
             $wp = New-Object System.Net.WebProxy($parsed.GetLeftPart([System.UriPartial]::Authority))
@@ -195,14 +202,64 @@ function Invoke-HttpProbe {
     return $result
 }
 
-function Wait-BeforeExit {
-    if ($NoPause) { return }
-    if (-not [Environment]::UserInteractive) { return }
-    try { if ([Console]::IsInputRedirected) { return } } catch {}
+function Open-BrowserUrl {
+    param([string]$Url, [string]$Label)
+    try {
+        Start-Process $Url | Out-Null
+        Write-ColorLine ("  -> 已在默认浏览器打开 {0}: {1}" -f $Label, $Url) -Color Green
+    } catch {
+        Write-ColorLine ("  -> 自动打开浏览器失败，请手动复制访问: {0}" -f $Url) -Color Yellow
+    }
+}
+
+function Show-InteractiveMenu {
+    $isInteractive = (-not $NoPause) -and [Environment]::UserInteractive
+    if ($isInteractive) {
+        try { if ([Console]::IsInputRedirected) { $isInteractive = $false } } catch {}
+    }
+
     Write-Host ''
-    Write-ColorLine '体检已完成，当前界面已保持（方便对照修复或截图反馈）。' -Color DarkGray
-    Write-ColorLine '按 Enter 键关闭窗口... (自动化调用可加 -NoPause 跳过停留)' -Color Cyan
-    try { $null = Read-Host } catch {}
+    if ($Redact) {
+        if ($isInteractive) {
+            Write-ColorLine '当前处于脱敏模式（-Redact），已自动隐藏真实 IP、代理凭据与外部扩展链接。' -Color DarkGray
+            Write-ColorLine '按 Enter 键关闭窗口... (自动化调用可加 -NoPause 跳过停留)' -Color Cyan
+            try { $null = Read-Host } catch {}
+        }
+        return
+    }
+
+    Write-ColorLine '----------------------------------------------------------------------' -Color DarkGray
+    Write-ColorLine '[一键快捷跳转]（按对应 CLI 场景输入序号在浏览器打开）' -Color Cyan
+    Write-Host '  [1] AI 福利站：Codex / Claude / Gemini 免费图文教程 : gptwelfare.com/'
+    Write-Host '  [2] Codex 单次接码·渠道2（过 add-phone 手机验证）   : goodshopit.online/products/codex-phone-once-channel-2'
+    Write-Host '  [3] ChatGPT Plus 本人直充（含 Codex 配额·免密码）   : goodshopit.online/products/goodshop-gpt-plus-direct'
+    Write-Host '  [4] Gemini 日区本人直充（免学生证·正价现货）        : goodshopit.online/products/google-ai-jp'
+    Write-Host '  [5] Google 一次性短信接码（过 Google 手机验证）     : goodshopit.online/products/goodshop-google-sms-once'
+    Write-Host '  [6] Claude 充值专区（Pro / API 方案核对）           : goodshopit.online/categories/claude-recharge'
+    Write-Host ("  [7] Codex 7 项深度登录与手机验证排查工具            : {0}" -f $script:CodexGuideUrl)
+    if ($isInteractive) {
+        Write-ColorLine '  [Enter] 直接关闭当前窗口' -Color DarkGray
+    }
+    Write-ColorLine '----------------------------------------------------------------------' -Color DarkGray
+
+    if (-not $isInteractive) { return }
+
+    while ($true) {
+        try { $choice = Read-Host '请输入 1~7 一键跳转浏览器，或直接按 Enter 退出' } catch { break }
+        if ([string]::IsNullOrWhiteSpace($choice)) { break }
+        switch ($choice.Trim().ToLowerInvariant()) {
+            '1' { Open-BrowserUrl -Url $script:WelfareHomeUrl -Label 'AI 福利站免费图文教程' }
+            '2' { Open-BrowserUrl -Url $script:CodexSmsUrl -Label 'Codex 单次接码·渠道2' }
+            '3' { Open-BrowserUrl -Url $script:GptPlusUrl -Label 'ChatGPT Plus 本人直充' }
+            '4' { Open-BrowserUrl -Url $script:GeminiJpUrl -Label 'Gemini 日区本人直充' }
+            '5' { Open-BrowserUrl -Url $script:GoogleSmsUrl -Label 'Google 一次性短信接码' }
+            '6' { Open-BrowserUrl -Url $script:ClaudeCatUrl -Label 'Claude 充值专区' }
+            '7' { Open-BrowserUrl -Url $script:CodexGuideUrl -Label 'Codex 7 项深度排错工具' }
+            'q' { return }
+            '0' { return }
+            default { Write-ColorLine '  输入无效，请输入 1~7，或直接按 Enter 键关闭窗口。' -Color Yellow }
+        }
+    }
 }
 
 $script:EffectiveProxy = Get-EffectiveProxy
@@ -592,5 +649,5 @@ Write-Host ''
 Write-ColorLine ("项目主页: {0}" -f $script:RepoUrl) -Color DarkGray
 Write-ColorLine ("Codex 深度排错: {0}" -f $script:CodexGuideUrl) -Color DarkGray
 
-Wait-BeforeExit
+Show-InteractiveMenu
 exit $exitCode

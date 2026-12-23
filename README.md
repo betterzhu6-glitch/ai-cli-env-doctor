@@ -7,7 +7,7 @@
 
 > 一款零依赖、全平台通用的 **AI 编程终端环境体检工具**，一次性覆盖 **OpenAI Codex CLI**、**Anthropic Claude Code** 与 **Google Gemini CLI**。快速定位国内及跨区域开发环境下最常见的 `403 Forbidden`、终端未继承代理、`AggregateError [ETIMEDOUT]`、`localhost:1455` 回调失败、API Key 环境变量冲突、IPv6 双栈泄漏与 NTP 时钟偏差。
 >
-> **快捷入口**：[⚡ 立刻运行体检](#-一快速开始零依赖) · [🔧 三大 CLI 高频报错速查](#-三三大-cli-2026-高频报错速查表) · [🌐 在线文档页（GitHub Pages）](https://betterzhu6-glitch.github.io/ai-cli-env-doctor/) · [📦 下载独立脚本（Releases）](https://github.com/betterzhu6-glitch/ai-cli-env-doctor/releases)
+> **快捷入口**：[⚡ 立刻运行体检](#-一快速开始零依赖) · [🔧 三大 CLI 高频报错速查](#-三三大-cli-2026-高频报错速查表) · [📖 免费图文教程（AI 福利站）](https://gptwelfare.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=top-welfare-home) · [🌐 在线文档页（GitHub Pages）](https://betterzhu6-glitch.github.io/ai-cli-env-doctor/) · [📦 下载独立脚本（Releases）](https://github.com/betterzhu6-glitch/ai-cli-env-doctor/releases)
 
 ---
 
@@ -94,12 +94,23 @@ chmod +x scripts/doctor.sh
 
 ---
 
-## 四、关联开源项目与延伸指南
+## 四、关联开源项目、免费图文指南与按需配套入口
 
-- **Codex CLI 登录与手机验证深度排查**：[betterzhu6-glitch/codex-login-troubleshooter](https://github.com/betterzhu6-glitch/codex-login-troubleshooter)
+### 1. 同系列开源排错仓库
+- **Codex CLI 登录与手机验证 7 项深度排查**：[betterzhu6-glitch/codex-login-troubleshooter](https://github.com/betterzhu6-glitch/codex-login-troubleshooter)
 - **Codex 订阅 / 点数 / API 计费与 `insufficient_quota` 排查**：[betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh](https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh)
-- **Gemini Pro 学生认证中文排坑指南**：[betterzhu6-glitch/gemini-pro-jp-student-guide](https://github.com/betterzhu6-glitch/gemini-pro-jp-student-guide)
-- **AI 福利站图文文档导航**：[gptwelfare.com](https://gptwelfare.com/)
+- **Gemini Pro 学生认证与日区实操指南**：[betterzhu6-glitch/gemini-pro-jp-student-guide](https://github.com/betterzhu6-glitch/gemini-pro-jp-student-guide)
+
+### 2. 三大 CLI 免费图文教程与按需核对入口（实时价格与库存以页面为准）
+
+| 对应工具 / 痛点 | 免费图文教程（AI 福利站） | 按需核对入口（GoodShopit 现货） |
+| :--- | :--- | :--- |
+| **OpenAI Codex CLI**（`add-phone` 过验 / Plus 与点数选型） | [Codex 怎么充值全对照](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-codex-recharge) ｜ [Codex 福利与接码指南](https://gptwelfare.com/guides/codex-welfare-sms-guide/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-codex-sms) | [Codex 单次接码·渠道2](https://goodshopit.online/products/codex-phone-once-channel-2?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-sku-codex-sms) ｜ [ChatGPT Plus 本人直充](https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-sku-gpt-plus) ｜ [Codex API 10M 包](https://goodshopit.online/products/goodshop-prodseller-codex10m?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-sku-codex-api) |
+| **Anthropic Claude Code**（订阅 / API 余额边界排查） | [Claude 充值与 API 教程](https://gptwelfare.com/guides/claude-recharge/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-claude-recharge) | [Claude 充值专区](https://goodshopit.online/categories/claude-recharge?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-cat-claude) |
+| **Google Gemini CLI / Antigravity**（日美区直充 / 接码） | [Gemini 认证与日区教程](https://gptwelfare.com/guides/gemini-student-guide/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-gemini-guide) ｜ [手机接码避坑指南](https://gptwelfare.com/guides/sms-verification-guide/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-sms-guide) | [Gemini 日区本人直充](https://goodshopit.online/products/google-ai-jp?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-sku-gemini-jp) ｜ [Gemini 美区本人直充](https://goodshopit.online/products/google-ai-us?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-sku-gemini-us) ｜ [Google 一次性接码](https://goodshopit.online/products/goodshop-google-sms-once?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=table-sku-google-sms) |
+| **AI 福利站总导航** | [AI 福利站首页（gptwelfare.com）](https://gptwelfare.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=footer-welfare-home) | [GoodShopit 自助商城](https://goodshopit.online/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=footer-shop-home) |
+
+> **安全声明**：请勿在任何 GitHub Issue 或公开社群泄露账号密码、`accessToken`、`Session JSON` 或短信验证码。脚本 `-Redact` / `--redact` 脱敏模式会自动隐藏真实 IP、代理凭据与全部外部扩展链接。
 
 ---
 

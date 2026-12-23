@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# AI CLI Environment Doctor (v1.0.0)
+# AI CLI Environment Doctor (v1.1.0)
 # 适用平台 : macOS / Linux / WSL2
 # 支持工具 : OpenAI Codex CLI | Anthropic Claude Code | Google Gemini CLI
 # 使用方式 : ./scripts/doctor.sh [--target all|codex|claude|gemini] [--redact] [--no-pause]
@@ -64,8 +64,15 @@ WARN_COUNT=0
 FAIL_COUNT=0
 FIX_HINTS=()
 
+UTM_BASE="utm_source=github&utm_medium=script_menu&utm_campaign=ai-cli-env-doctor"
 REPO_URL="https://github.com/betterzhu6-glitch/ai-cli-env-doctor"
 CODEX_GUIDE_URL="https://github.com/betterzhu6-glitch/codex-login-troubleshooter"
+WELFARE_HOME_URL="https://gptwelfare.com/?${UTM_BASE}&utm_content=menu-welfare-home"
+CODEX_SMS_URL="https://goodshopit.online/products/codex-phone-once-channel-2?${UTM_BASE}&utm_content=menu-codex-sms"
+GPT_PLUS_URL="https://goodshopit.online/products/goodshop-gpt-plus-direct?${UTM_BASE}&utm_content=menu-gpt-plus"
+GEMINI_JP_URL="https://goodshopit.online/products/google-ai-jp?${UTM_BASE}&utm_content=menu-gemini-jp"
+GOOGLE_SMS_URL="https://goodshopit.online/products/goodshop-google-sms-once?${UTM_BASE}&utm_content=menu-google-sms"
+CLAUDE_CAT_URL="https://goodshopit.online/categories/claude-recharge?${UTM_BASE}&utm_content=menu-claude-cat"
 
 if [[ -t 1 ]] && [[ -z "${NO_COLOR:-}" ]]; then
   C_RESET=$'\033[0m'; C_BOLD=$'\033[1m'; C_DIM=$'\033[2m'
@@ -136,7 +143,7 @@ REDACT_LABEL="标准模式"
 [[ "$REDACT" == true ]] && REDACT_LABEL="已开启（脱敏）"
 printf '%s%s' "$C_CYAN" "$C_BOLD"
 echo "======================================================================"
-echo "     AI CLI Environment Doctor (v1.0.0 · Codex / Claude / Gemini)"
+echo "     AI CLI Environment Doctor (v1.1.0 · Codex / Claude / Gemini)"
 echo "======================================================================"
 printf '%s' "$C_RESET"
 printf '%s系统: %s | 检测范围: %s | UTC: %s | 模式: %s%s\n\n' \
@@ -410,10 +417,74 @@ fi
 printf '\n%s项目主页: %s%s\n' "$C_DIM" "$REPO_URL" "$C_RESET"
 printf '%sCodex 深度排错: %s%s\n' "$C_DIM" "$CODEX_GUIDE_URL" "$C_RESET"
 
-if [[ "$NO_PAUSE" != true && -t 0 && -t 1 ]]; then
-  printf '\n%s体检已完成，当前界面已保持（方便对照修复或截图反馈）。%s\n' "$C_DIM" "$C_RESET"
-  printf '%s按 Enter 键关闭退出... (自动化调用可加 --no-pause 跳过停留)%s' "$C_CYAN" "$C_RESET"
-  read -r _ || true
-fi
+open_browser_url() {
+  local url="$1" label="$2"
+  if command -v open >/dev/null 2>&1; then
+    open "$url" >/dev/null 2>&1 && printf '  %s-> 已在默认浏览器打开 %s: %s%s\n' "$C_GREEN" "$label" "$url" "$C_RESET" && return
+  elif command -v wslview >/dev/null 2>&1; then
+    wslview "$url" >/dev/null 2>&1 && printf '  %s-> 已在默认浏览器打开 %s: %s%s\n' "$C_GREEN" "$label" "$url" "$C_RESET" && return
+  elif command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$url" >/dev/null 2>&1 &
+    printf '  %s-> 已在默认浏览器打开 %s: %s%s\n' "$C_GREEN" "$label" "$url" "$C_RESET"
+    return
+  elif command -v cmd.exe >/dev/null 2>&1; then
+    local cmd_url="${url//&/^&}"
+    cmd.exe /c start "" "$cmd_url" >/dev/null 2>&1 && printf '  %s-> 已在默认浏览器打开 %s: %s%s\n' "$C_GREEN" "$label" "$url" "$C_RESET" && return
+  fi
+  printf '  %s-> 未检测到图形浏览器打开命令，请手动复制访问: %s%s\n' "$C_YELLOW" "$url" "$C_RESET"
+}
+
+show_interactive_menu() {
+  local is_interactive=false
+  if [[ "$NO_PAUSE" != true && -t 0 && -t 1 ]]; then
+    is_interactive=true
+  fi
+
+  printf '\n'
+  if [[ "$REDACT" == true ]]; then
+    if [[ "$is_interactive" == true ]]; then
+      printf '%s当前处于脱敏模式（--redact），已自动隐藏真实 IP、代理凭据与外部扩展链接。%s\n' "$C_DIM" "$C_RESET"
+      printf '%s按 Enter 键关闭退出... (自动化调用可加 --no-pause 跳过停留)%s' "$C_CYAN" "$C_RESET"
+      read -r _ || true
+    fi
+    return
+  fi
+
+  printf '%s----------------------------------------------------------------------%s\n' "$C_DIM" "$C_RESET"
+  printf '%s%s[一键快捷跳转]%s（按对应 CLI 场景输入序号在浏览器打开）\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
+  echo "  [1] AI 福利站：Codex / Claude / Gemini 免费图文教程 : gptwelfare.com/"
+  echo "  [2] Codex 单次接码·渠道2（过 add-phone 手机验证）   : goodshopit.online/products/codex-phone-once-channel-2"
+  echo "  [3] ChatGPT Plus 本人直充（含 Codex 配额·免密码）   : goodshopit.online/products/goodshop-gpt-plus-direct"
+  echo "  [4] Gemini 日区本人直充（免学生证·正价现货）        : goodshopit.online/products/google-ai-jp"
+  echo "  [5] Google 一次性短信接码（过 Google 手机验证）     : goodshopit.online/products/goodshop-google-sms-once"
+  echo "  [6] Claude 充值专区（Pro / API 方案核对）           : goodshopit.online/categories/claude-recharge"
+  echo "  [7] Codex 7 项深度登录与手机验证排查工具            : ${CODEX_GUIDE_URL}"
+  if [[ "$is_interactive" == true ]]; then
+    printf '%s  [Enter] 直接关闭退出%s\n' "$C_DIM" "$C_RESET"
+  fi
+  printf '%s----------------------------------------------------------------------%s\n' "$C_DIM" "$C_RESET"
+
+  [[ "$is_interactive" != true ]] && return
+
+  local choice=""
+  while true; do
+    printf '%s请输入 1~7 一键跳转浏览器，或直接按 Enter 退出: %s' "$C_CYAN" "$C_RESET"
+    if ! read -r choice; then break; fi
+    choice="$(printf '%s' "$choice" | tr -d '[:space:]')"
+    case "$choice" in
+      ""|0|q|Q) break ;;
+      1) open_browser_url "$WELFARE_HOME_URL" "AI 福利站免费图文教程" ;;
+      2) open_browser_url "$CODEX_SMS_URL" "Codex 单次接码·渠道2" ;;
+      3) open_browser_url "$GPT_PLUS_URL" "ChatGPT Plus 本人直充" ;;
+      4) open_browser_url "$GEMINI_JP_URL" "Gemini 日区本人直充" ;;
+      5) open_browser_url "$GOOGLE_SMS_URL" "Google 一次性短信接码" ;;
+      6) open_browser_url "$CLAUDE_CAT_URL" "Claude 充值专区" ;;
+      7) open_browser_url "$CODEX_GUIDE_URL" "Codex 7 项深度排错工具" ;;
+      *) printf '  %s输入无效，请输入 1~7，或直接按 Enter 键关闭退出。%s\n' "$C_YELLOW" "$C_RESET" ;;
+    esac
+  done
+}
+
+show_interactive_menu
 
 exit "$EXIT_CODE"
