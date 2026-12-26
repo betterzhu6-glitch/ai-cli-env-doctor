@@ -116,7 +116,7 @@ chmod +x scripts/doctor.sh
 - **CSDN 博客**：[三大 AI 编程 CLI（Codex / Claude Code / Gemini CLI）401/403/429 排错全指南](https://blog.csdn.net/qq_60901210/article/details/173005885) ｜ [Codex CLI 环境变量冲突与登录排坑](https://blog.csdn.net/qq_60901210/article/details/172894553)
 - **知乎专栏**：[2026 国内 GPT 怎么充值不踩坑？美区苹果礼品卡内购全步骤 + 4 条防封红线](https://zhuanlan.zhihu.com/p/2119950981580571862) ｜ [ChatGPT Plus、Codex 点数与 API 计费边界拆解](https://zhuanlan.zhihu.com/p/2117437100450752411)
 - **腾讯云开发者社区**：[2026 国内 GPT 怎么充值与 OpenAI 结算架构排查](https://cloud.tencent.com/developer/article/2821724) ｜ [Codex CLI 计费与登录排坑](https://cloud.tencent.com/developer/article/2815527) ｜ [Codex add-phone 排查](https://cloud.tencent.com/developer/article/2815782)
-- **稀土掘金**：[Codex CLI 计费与 ChatGPT Plus 实测排坑](https://juejin.cn/post/7720539940791320614)
+- **稀土掘金**：[OpenAI Codex CLI 429/1455/配置冲突排查实测](https://juejin.cn/post/7723080415805112339) ｜ [Codex CLI 计费与 ChatGPT Plus 实测排坑](https://juejin.cn/post/7720539940791320614)
 
 ---
 
