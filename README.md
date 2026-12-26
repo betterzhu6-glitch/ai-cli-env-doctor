@@ -7,7 +7,7 @@
 
 > 一款零依赖、全平台通用的 **AI 编程终端环境体检工具**，一次性覆盖 **OpenAI Codex CLI**、**Anthropic Claude Code** 与 **Google Gemini CLI**。快速定位国内及跨区域开发环境下最常见的 `403 Forbidden`、终端未继承代理、`AggregateError [ETIMEDOUT]`、`localhost:1455` 回调失败、API Key 环境变量冲突、IPv6 双栈泄漏与 NTP 时钟偏差。
 >
-> **快捷入口**：[⚡ 立刻运行体检](#-一快速开始零依赖) · [🔧 三大 CLI 高频报错速查](#-三三大-cli-2026-高频报错速查表) · [💳 Codex 怎么充值（2026 教程）](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=top-codex-recharge) · [📘 GPT 怎么充值避坑](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=top-gpt-recharge) · [🌐 在线文档页](https://betterzhu6-glitch.github.io/ai-cli-env-doctor/) · [📦 下载独立脚本（Releases）](https://github.com/betterzhu6-glitch/ai-cli-env-doctor/releases)
+> **快捷入口**：[⚡ 立刻运行体检](#-一快速开始零依赖) · [🔧 三大 CLI 报错速查](#-三三大-cli-2026-高频报错速查表) · [🚨 Tibo 重置查询](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/) · [💰 Codex 6 档比价](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/) · [⏱️ 5h/周额度倒计时](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/) · [🛠️ 交互式排障树](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/troubleshooting/) · [💳 Codex 充值教程](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=ai-cli-env-doctor&utm_content=top-codex-recharge) · [📦 Releases](https://github.com/betterzhu6-glitch/ai-cli-env-doctor/releases)
 
 ---
 
@@ -98,7 +98,7 @@ chmod +x scripts/doctor.sh
 
 ### 1. 同系列开源排错仓库
 - **Codex CLI 登录与手机验证 7 项深度排查**：[betterzhu6-glitch/codex-login-troubleshooter](https://github.com/betterzhu6-glitch/codex-login-troubleshooter)
-- **Codex 订阅 / 点数 / API 计费与 `insufficient_quota` 排查**：[betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh](https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh)
+- **Codex 中文免费工具站（8 页工具集合 + 隐私加固自检脚本）**：[betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh](https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh) ｜ [在线工具总览](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/) ｜ [Tibo 重置](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/) ｜ [6 档点数比价](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/) ｜ [Plus vs Pro 对比](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/plus-vs-pro/) ｜ [API 费用计算](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/api-cost/)
 - **Gemini Pro 学生认证与日区实操指南**：[betterzhu6-glitch/gemini-pro-jp-student-guide](https://github.com/betterzhu6-glitch/gemini-pro-jp-student-guide)
 
 ### 2. 三大 CLI 免费图文教程与按需核对入口（实时价格与库存以页面为准）
